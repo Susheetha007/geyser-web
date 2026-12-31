@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geyser Heliostat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <span class="brand-dot"></span>
+        <h1>GEYSER HELIOSTAT</h1>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-box">
+          <span class="metric-label">DAYLIGHT</span>
+          <div class="progress-track">
+            <div id="daylight-bar" class="progress-fill daylight-fill"></div>
+          </div>
+          <span id="daylight-text" class="metric-value">06:00</span>
+        </div>
+
+        <div class="metric-box">
+          <span class="metric-label">COLLECTOR ILLUMINATION</span>
+          <div class="progress-track">
+            <div id="illumination-bar" class="progress-fill illum-fill"></div>
+          </div>
+          <span id="illumination-text" class="metric-value">100%</span>
+        </div>
+
+        <div class="metric-box dual-battery-box">
+          <span class="metric-label">DUAL BATTERY (DASH)</span>
+          <div class="dual-bars">
+            <div class="progress-track small-track">
+              <div id="battery-a-bar" class="progress-fill battery-fill"></div>
+            </div>
+            <div class="progress-track small-track">
+              <div id="battery-b-bar" class="progress-fill battery-fill"></div>
+            </div>
+          </div>
+          <span id="battery-text" class="metric-value">A+B READY</span>
+        </div>
+
+        <div class="metric-box score-box">
+          <span class="metric-label">SCORE</span>
+          <span id="score-text" class="metric-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="canvas-stage">
+      <canvas id="game-canvas" width="960" height="580"></canvas>
+
+      <div id="start-overlay" class="overlay active">
+        <div class="overlay-card">
+          <p class="eyebrow">GEOTHERMAL SOLAR ARRAY</p>
+          <h2>GEYSER HELIOSTAT</h2>
+          <p class="subtitle">
+            Pilot your vent-stream rig across the geyser basin. Align heliostat mirror mounts
+            to track the moving sun and keep all roving collectors illuminated until dusk.
+          </p>
+          <div class="controls-grid">
+            <div><strong>WASD / Arrows</strong><span>Move Rig</span></div>
+            <div><strong>Shift / Space</strong><span>High-Speed Dash (Drains Dual Battery)</span></div>
+            <div><strong>E / Click</strong><span>Calibrate Nearby Mirror Mount</span></div>
+            <div><strong>Watch Vents</strong><span>Pressure Cycles Block Routes</span></div>
+          </div>
+          <button id="start-btn" class="primary-btn" type="button">START SHIFT</button>
+        </div>
+      </div>
+
+      <div id="end-overlay" class="overlay">
+        <div class="overlay-card">
+          <p id="end-eyebrow" class="eyebrow">SHIFT COMPLETE</p>
+          <h2 id="end-title">DUSK REACHED</h2>
+          <p id="end-summary" class="subtitle"></p>
+          <button id="restart-btn" class="primary-btn" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

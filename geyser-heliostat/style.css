@@ -1,0 +1,249 @@
+:root {
+  --bg: #0b1318;
+  --panel: #122028;
+  --panel-border: #233b48;
+  --text: #e8f1f5;
+  --muted: #8aa4b3;
+  --sun: #ffb703;
+  --beam: #ffd166;
+  --battery: #38bdf8;
+  --danger: #ef476f;
+  --ok: #06d6a0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #162a35 0%, var(--bg) 68%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.game-shell {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hud-bar {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 10px var(--sun);
+}
+
+.hud-brand h1 {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.hud-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 125px;
+}
+
+.score-box {
+  min-width: 68px;
+  align-items: flex-end;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.metric-value {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #091116;
+  border: 1px solid #203440;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dual-bars {
+  display: flex;
+  gap: 5px;
+}
+
+.small-track {
+  flex: 1;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.08s linear;
+}
+
+.daylight-fill {
+  background: linear-gradient(90deg, #fb8500, #ffb703);
+}
+
+.illum-fill {
+  background: linear-gradient(90deg, #06d6a0, #52b788);
+}
+
+.battery-fill {
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+}
+
+.canvas-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: #0e1920;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 15, 20, 0.82);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.overlay-card {
+  max-width: 480px;
+  width: 100%;
+  background: #13222b;
+  border: 1px solid #2b4858;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--sun);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.overlay-card h2 {
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.controls-grid div {
+  background: #0d181f;
+  border: 1px solid #203744;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.controls-grid strong {
+  font-size: 0.76rem;
+  color: var(--beam);
+}
+
+.controls-grid span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #ffb703, #fb8500);
+  color: #12181c;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 24px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
